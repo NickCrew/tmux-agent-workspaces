@@ -1,0 +1,1 @@
+{"files.eol":"\n","editor.insertSpaces":true,"editor.tabSize":4,"python.testing.unittestEnabled":true,"python.testing.unittestArgs":["discover","-s","tests","-p","test_*.py"]}

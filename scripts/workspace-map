@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Keep the TPM checkout executable without installing a Python package.
+set -euo pipefail
+script_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+exec "${AGENT_WORKSPACES_PYTHON:-python3}" "$script_dir/workspace_map.py" "$@"

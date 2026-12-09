@@ -1,0 +1,25 @@
+[tools]
+python = "3.13.11"
+
+[tasks.default]
+run = "mise tasks"
+[tasks.install]
+description = "Verify the pinned interpreter; no Python packages are required"
+run = "python3 --version"
+[tasks.test]
+run = "python3 -m unittest discover -s tests -p 'test_*.py' -v"
+[tasks.lint]
+run = """
+shellcheck --shell=bash agent-workspaces.tmux scripts/workspace-map
+bash -n agent-workspaces.tmux scripts/workspace-map
+python3 -m py_compile scripts/*.py examples/*.py tests/*.py
+"""
+[tasks.docs-check]
+run = "python3 scripts/check_markdown_links.py"
+[tasks.check]
+depends = ["test", "lint", "docs-check"]
+run = "git diff --check"
+[tasks.ci]
+depends = ["check"]
+[tasks.clean]
+run = "python3 -c 'import pathlib, shutil; [shutil.rmtree(pathlib.Path(p) / \"__pycache__\", ignore_errors=True) for p in (\"scripts\", \"tests\", \"examples\")]'"
